@@ -2,37 +2,36 @@ package com.sombiniaina.project.mapper;
 
 import com.sombiniaina.project.model.AppUser;
 import com.sombiniaina.project.repository.model.JAppUser;
-import org.springframework.stereotype.Component;
-
 import java.util.List;
+import org.springframework.stereotype.Component;
 
 @Component
 public class AppUserMapper {
-    public List<AppUser> toModel(List<JAppUser> jAppUsers) {
-        return jAppUsers.stream().map(this::toModel).toList();
-    }
+  public List<AppUser> toModel(List<JAppUser> jAppUsers) {
+    return jAppUsers.stream().map(this::toModel).toList();
+  }
 
-    public AppUser toModel(JAppUser jAppUser) {
-        return AppUser.builder()
-                .id(jAppUser.getId())
-                .email(jAppUser.getEmail())
-                .passwordHash(jAppUser.getPasswordHash())
-                .role(jAppUser.getRole())
-                .active(jAppUser.isActive())
-                .build();
-    }
+  public AppUser toModel(JAppUser jAppUser) {
+    return AppUser.builder()
+        .id(jAppUser.getId())
+        .email(jAppUser.getEmail())
+        .passwordHash(jAppUser.getPasswordHash())
+        .role(jAppUser.getRole())
+        .active(jAppUser.isActive())
+        .build();
+  }
 
-    public List<JAppUser> toEntity(List<AppUser> appUsers) {
-        return appUsers.stream().map(this::toEntity).toList();
-    }
+  public List<JAppUser> toEntity(List<AppUser> appUsers) {
+    return appUsers.stream().map(this::toEntity).toList();
+  }
 
-    public JAppUser toEntity(AppUser appUser) {
-        return JAppUser.builder()
-                .id(appUser.id())
-                .email(appUser.email())
-                .passwordHash(appUser.passwordHash())
-                .role(appUser.role())
-                .active(appUser.active())
-                .build();
-    }
+  public JAppUser toEntity(AppUser appUser) {
+    return JAppUser.builder()
+        .id(appUser.id())
+        .email(appUser.email())
+        .passwordHash(appUser.passwordHash())
+        .role(appUser.role())
+        .active(appUser.active())
+        .build();
+  }
 }
