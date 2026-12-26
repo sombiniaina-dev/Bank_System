@@ -3,14 +3,18 @@ package com.sombiniaina.project.mapper;
 import com.sombiniaina.project.model.Beneficiary;
 import com.sombiniaina.project.repository.model.JBeneficiary;
 import java.util.List;
-import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Component;
 
 @Component
-@AllArgsConstructor
 public class BeneficiaryMapper {
+
   private final AccountMapper accountMapper;
   private final CustomerMapper customerMapper;
+
+  public BeneficiaryMapper(AccountMapper accountMapper, CustomerMapper customerMapper) {
+    this.accountMapper = accountMapper;
+    this.customerMapper = customerMapper;
+  }
 
   public List<Beneficiary> toModel(List<JBeneficiary> jBeneficiaries) {
     return jBeneficiaries.stream().map(this::toModel).toList();
@@ -21,8 +25,14 @@ public class BeneficiaryMapper {
         .id(jBeneficiary.getId())
         .firstName(jBeneficiary.getFirstName())
         .lastName(jBeneficiary.getLastName())
-        .beneficiaryAccount(accountMapper.toModel(jBeneficiary.getBeneficiaryAccount()))
-        .owner(customerMapper.toModel(jBeneficiary.getOwner()))
+        .beneficiaryAccount(
+            jBeneficiary.getBeneficiaryAccount() == null
+                ? null
+                : accountMapper.toModel(jBeneficiary.getBeneficiaryAccount()))
+        .owner(
+            jBeneficiary.getOwner() == null
+                ? null
+                : customerMapper.toModel(jBeneficiary.getOwner()))
         .build();
   }
 
@@ -35,8 +45,6 @@ public class BeneficiaryMapper {
         .id(beneficiary.id())
         .firstName(beneficiary.firstName())
         .lastName(beneficiary.lastName())
-        .beneficiaryAccount(accountMapper.toEntity(beneficiary.beneficiaryAccount()))
-        .owner(customerMapper.toEntity(beneficiary.owner()))
         .build();
   }
 }

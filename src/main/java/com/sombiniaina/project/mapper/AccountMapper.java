@@ -3,14 +3,16 @@ package com.sombiniaina.project.mapper;
 import com.sombiniaina.project.model.Account;
 import com.sombiniaina.project.repository.model.JAccount;
 import java.util.List;
-import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Component;
 
 @Component
-@AllArgsConstructor
 public class AccountMapper {
 
   private final CustomerMapper customerMapper;
+
+  public AccountMapper(CustomerMapper customerMapper) {
+    this.customerMapper = customerMapper;
+  }
 
   public List<Account> toModel(List<JAccount> jAccounts) {
     return jAccounts.stream().map(this::toModel).toList();
@@ -23,7 +25,8 @@ public class AccountMapper {
         .balance(jAccount.getBalance())
         .currency(jAccount.getCurrency())
         .status(jAccount.getStatus())
-        .customer(customerMapper.toModel(jAccount.getCustomer()))
+        .customer(
+            jAccount.getCustomer() == null ? null : customerMapper.toModel(jAccount.getCustomer()))
         .build();
   }
 
@@ -38,8 +41,6 @@ public class AccountMapper {
         .balance(account.balance())
         .currency(account.currency())
         .status(account.status())
-        .status(account.status())
-        .customer(customerMapper.toEntity(account.customer()))
         .build();
   }
 }
