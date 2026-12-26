@@ -3,14 +3,16 @@ package com.sombiniaina.project.mapper;
 import com.sombiniaina.project.model.Transaction;
 import com.sombiniaina.project.repository.model.JTransaction;
 import java.util.List;
-import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Component;
 
 @Component
-@AllArgsConstructor
 public class TransactionMapper {
 
   private final AccountMapper accountMapper;
+
+  public TransactionMapper(AccountMapper accountMapper) {
+    this.accountMapper = accountMapper;
+  }
 
   public List<Transaction> toModel(List<JTransaction> jTransactions) {
     return jTransactions.stream().map(this::toModel).toList();
@@ -21,8 +23,14 @@ public class TransactionMapper {
         .id(jTransaction.getId())
         .type(jTransaction.getType())
         .amount(jTransaction.getAmount())
-        .sourceAccount(accountMapper.toModel(jTransaction.getSourceAccount()))
-        .destinationAccount(accountMapper.toModel(jTransaction.getDestinationAccount()))
+        .sourceAccount(
+            jTransaction.getSourceAccount() == null
+                ? null
+                : accountMapper.toModel(jTransaction.getSourceAccount()))
+        .destinationAccount(
+            jTransaction.getDestinationAccount() == null
+                ? null
+                : accountMapper.toModel(jTransaction.getDestinationAccount()))
         .status(jTransaction.getStatus())
         .reference(jTransaction.getReference())
         .date(jTransaction.getDate())
@@ -38,8 +46,6 @@ public class TransactionMapper {
         .id(transaction.id())
         .type(transaction.type())
         .amount(transaction.amount())
-        .sourceAccount(accountMapper.toEntity(transaction.sourceAccount()))
-        .destinationAccount(accountMapper.toEntity(transaction.destinationAccount()))
         .status(transaction.status())
         .reference(transaction.reference())
         .date(transaction.date())
