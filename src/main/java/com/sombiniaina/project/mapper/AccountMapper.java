@@ -38,7 +38,6 @@ public class AccountMapper {
         .balance(account.balance())
         .currency(account.currency())
         .status(account.status())
-        .status(account.status())
         .customer(customerMapper.toEntity(account.customer()))
         .build();
   }

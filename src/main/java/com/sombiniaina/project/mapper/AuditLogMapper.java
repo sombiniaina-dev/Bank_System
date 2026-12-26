@@ -15,6 +15,7 @@ public class AuditLogMapper {
     return AuditLog.builder()
         .id(jAuditLog.getId())
         .createdAt(jAuditLog.getCreatedAt())
+            .actorId(jAuditLog.getActorId())
         .actorEmail(jAuditLog.getActorEmail())
         .action(jAuditLog.getAction())
         .entityType(jAuditLog.getEntityType())
