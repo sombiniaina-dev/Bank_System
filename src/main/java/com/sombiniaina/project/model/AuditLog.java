@@ -12,4 +12,5 @@ public record AuditLog(
     String actorEmail,
     AuditAction action,
     EntityType entityType,
+    UUID entityId,
     String details) {}

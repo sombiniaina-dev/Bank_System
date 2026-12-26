@@ -6,4 +6,4 @@ import lombok.Builder;
 
 @Builder
 public record AppUser(
-    UUID id, String email, @JsonIgnore String password_hash, Role role, boolean active) {}
+    UUID id, String email, @JsonIgnore String passwordHash, Role role, boolean active) {}

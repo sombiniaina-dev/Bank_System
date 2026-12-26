@@ -4,6 +4,7 @@ import com.sombiniaina.project.model.Role;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import java.time.Instant;
 import java.util.UUID;
 import lombok.*;
 
@@ -24,10 +25,15 @@ public class JAppUser {
   @Column(unique = true, nullable = false)
   private String email;
 
-  private String password_hash;
+  @Column(name = "password_hash", nullable = false)
+  private String passwordHash;
 
   @Enumerated(EnumType.STRING)
+  @Column(nullable = false)
   private Role role;
 
+  @Column(nullable = false)
   private boolean active;
+
+  private Instant deletedAt;
 }

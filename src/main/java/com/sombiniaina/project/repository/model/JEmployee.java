@@ -29,6 +29,6 @@ public class JEmployee {
   private String lastName;
 
   @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "agency_id")
+  @JoinColumn(name = "agency_id", nullable = false)
   private JAgency agency;
 }
