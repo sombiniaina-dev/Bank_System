@@ -11,4 +11,4 @@ public record Agency(
     String address,
     String phone,
     String email,
-    boolean status) {}
+    boolean active) {}

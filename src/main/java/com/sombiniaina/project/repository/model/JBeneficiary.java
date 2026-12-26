@@ -26,10 +26,10 @@ public class JBeneficiary {
   private String lastName;
 
   @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "beneficiary_account_id")
+  @JoinColumn(name = "beneficiary_account_id", nullable = false)
   private JAccount beneficiaryAccount;
 
   @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "owner_customer_id")
+  @JoinColumn(name = "owner_customer_id", nullable = false)
   private JCustomer owner;
 }

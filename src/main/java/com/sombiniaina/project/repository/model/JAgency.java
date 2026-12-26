@@ -2,6 +2,7 @@ package com.sombiniaina.project.repository.model;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
+import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 import lombok.*;
@@ -34,7 +35,10 @@ public class JAgency {
   @Column(nullable = false, unique = true)
   private String email;
 
+  @Column(nullable = false)
   private boolean active;
+
+  private Instant deletedAt;
 
   @OneToMany(mappedBy = "agency")
   private List<JEmployee> employees;
